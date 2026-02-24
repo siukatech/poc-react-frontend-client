@@ -1,0 +1,190 @@
+
+// import {
+//   createBrowserRouter,
+//   BrowserRouter,
+//   RouterProvider,
+// } from 'react-router-dom';
+
+import {
+  ProtectedResource,
+  ProtectedResourceAccessBy,
+  ProtectedResourceDisplayType,
+} from 'poc-react-frontend-core/auth';
+
+// import { RouterMain } from 'poc-react-frontend-core/layout';
+import { NotFound } from 'poc-react-frontend-core/layout';
+// import { ErrorPage } from 'poc-react-frontend-core/layout';
+
+import { Login, Logout, Redirect } from '../auth';
+
+import { AllItems, EditItem, ViewItem } from '../item';
+
+import { ContentLong } from '../sample';
+
+import {
+  AllMerchants,
+  ViewMerchant,
+  EditMerchant,
+} from '../merchant';
+
+
+const childenRoutes = [
+  // { path: '', element: <Home /> },
+  { path: '', element: <ContentLong /> },
+  { path: '/samples/content-long', element: <ContentLong /> },
+  {
+    path: '/login',
+    element: (
+      <ProtectedResource
+        accessBy={ProtectedResourceAccessBy.PUBLIC}
+        displayType={ProtectedResourceDisplayType.DISABLED}
+        resourceName={``}
+        accessRights={``}
+      >
+        <Login />
+      </ProtectedResource>
+    ),
+  },
+  {
+    path: '/logout',
+    element: (
+      // <ProtectedResource
+      //   accessBy={ProtectedResourceAccessBy.PROTECTED}
+      //   displayType={ProtectedResourceDisplayType.DISABLED}
+      //   resourceName={``}
+      //   accessRights={``}
+      // >
+      //   <Logout />
+      // </ProtectedResource>
+      <Logout />
+    ),
+  },
+  {
+    path: '/redirect', 
+    element: (
+      <ProtectedResource
+        accessBy={ProtectedResourceAccessBy.PUBLIC}
+        displayType={ProtectedResourceDisplayType.DISABLED}
+        resourceName={``}
+        accessRights={``}
+      >
+        <Redirect />
+      </ProtectedResource>
+    ),
+  },
+  // { path: '/items', exact: true, element: <ProtectedResource accessBy="authenticated" ><AllItems /></ProtectedResource> },
+  {
+    path: '/items',
+    element: (
+      <ProtectedResource
+        accessBy={ProtectedResourceAccessBy.PROTECTED}
+        displayType={ProtectedResourceDisplayType.DISABLED}
+        resourceName={``}
+        accessRights={``}
+      >
+        <AllItems />
+      </ProtectedResource>
+    ),
+  },
+  {
+    path: '/items/:itemId',
+    element: (
+      <ProtectedResource
+        accessBy={ProtectedResourceAccessBy.PROTECTED}
+        displayType={ProtectedResourceDisplayType.DISABLED}
+        resourceName={``}
+        accessRights={``}
+      >
+        <ViewItem />
+      </ProtectedResource>
+    ),
+  },
+  {
+    path: '/items/:itemId/edit',
+    element: (
+      <ProtectedResource
+        accessBy={ProtectedResourceAccessBy.PROTECTED}
+        displayType={ProtectedResourceDisplayType.DISABLED}
+        resourceName={``}
+        accessRights={``}
+      >
+        <EditItem />
+      </ProtectedResource>
+    ),
+  },
+  {
+    path: '/merchants',
+    element: (
+      // <ProtectedResource
+      //   accessBy={ProtectedResourceAccessBy.PUBLIC}
+      //   displayType={ProtectedResourceDisplayType.DISABLED}
+      //   resourceName={``}
+      //   accessRights={``}
+      // >
+      //   <AllMerchants />
+      // </ProtectedResource>
+      <AllMerchants />
+    ),
+  },
+  {
+    path: '/merchants/:merchantId',
+    element: (
+      <ProtectedResource
+        accessBy={ProtectedResourceAccessBy.PROTECTED}
+        displayType={ProtectedResourceDisplayType.DISABLED}
+        resourceName={``}
+        accessRights={``}
+      >
+        <ViewMerchant />
+      </ProtectedResource>
+    ),
+  },
+  {
+    path: '/merchants/:merchantId/edit',
+    element: (
+      <ProtectedResource
+        accessBy={ProtectedResourceAccessBy.PROTECTED}
+        displayType={ProtectedResourceDisplayType.DISABLED}
+        resourceName={``}
+        accessRights={``}
+      >
+        <EditMerchant />
+      </ProtectedResource>
+    ),
+  },
+  // {
+  //   path: '/shops/:shopId',
+  //   element: (
+  //     <ProtectedResource
+  //       accessBy={ProtectedResourceAccessBy.PROTECTED}
+  //       displayType={ProtectedResourceDisplayType.DISABLED}
+  //       resourceName={``}
+  //       accessRights={``}
+  //     >
+  //       <ViewItem />
+  //     </ProtectedResource>
+  //   ),
+  // },
+  // {
+  //   path: '/shops/:shopId/edit',
+  //   element: (
+  //     <ProtectedResource
+  //       accessBy={ProtectedResourceAccessBy.PROTECTED}
+  //       displayType={ProtectedResourceDisplayType.DISABLED}
+  //       resourceName={``}
+  //       accessRights={``}
+  //     >
+  //       <EditItem />
+  //     </ProtectedResource>
+  //   ),
+  // },
+  // // { path: '/items/new', element: <NewItem /> },
+  // { path: '/merchants', exact: true, element: <ProtectedResource accessBy={ProtectedResourceAccessBy.PROTECTED} ><AllItems /></ProtectedResource> },
+  // { path: '/shops', exact: true, element: <ProtectedResource accessBy={ProtectedResourceAccessBy.PROTECTED} ><AllItems /></ProtectedResource> },
+  { path: '*', element: <NotFound /> },
+];
+
+
+export {
+  childenRoutes,
+};

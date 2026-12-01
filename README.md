@@ -220,3 +220,132 @@ i18n.init({
 - currentOnly: Loads only zh-TW.
 - languageOnly: Loads only zh (strips the region).
 
+
+
+rm -rf node_modules package-lock.json
+
+npm i -S @types/react@18
+npm i -S @types/react-dom@18
+
+npm i -S react-redux@^9.2.0
+npm i -S react-router-dom@^6.30.3
+
+npm i -S @emotion/react@^11.14.0
+npm i -S @emotion/styled@^11.14.1
+npm i -S @jsonforms/core@3.3
+npm i -S @jsonforms/material-renderers@3.3
+npm i -S @jsonforms/react@3.3
+
+npm i -S @mui/material@^5.18.0
+npm i -S @mui/icons-material@^5.18.0
+npm i -S @mui/lab@^5.0.0-alpha.143
+npm i -S @mui/utils@^5.17.1
+npm i -S @mui/x-data-grid@^6.20.4
+npm i -S @mui/x-date-pickers@^6.20.2
+
+
+npm i -S @reduxjs/toolkit@^2.11.2
+
+npm i -S @rjsf/core@^5.24.13
+npm i -S @rjsf/mui@^5.24.13
+npm i -S @rjsf/utils@^5.24.13
+npm i -S @rjsf/validator-ajv8@^5.24.13
+
+npm i -S @tanstack/react-query@^4.43.0 --legacy-peer-deps
+
+npm i -S @testing-library/jest-dom@^5.16.5
+npm i -S @testing-library/react@^13.4.0
+npm i -S @testing-library/user-event@^13.5.0
+
+npm i -S @types/crypto-js@^4.2.2
+npm i -S @types/lodash@^4.17.23
+npm i -S @types/randomstring@^1.3.0
+npm i -S @types/jest@^29.5.4
+
+npm i -S axios@^1.13.5
+npm i -S crypto-js@^4.2.0
+npm i -S date-fns@^2.30.0
+npm i -S date-fns-tz@^2.0.0
+
+npm i -S i18next@^23.16.8
+npm i -S i18next-http-backend@^2.7.3
+npm i -S react-i18next@^13.5.0
+
+npm i -S jsencrypt@^3.5.4
+npm i -S jwt-decode@^3.1.2
+npm i -S lodash@^4.17.23
+npm i -S randomstring@^1.3.1
+
+npm i -S uuidv7@^0.6.3
+
+
+
+npm i -S @types/react@^18.2.21
+
+
+npm i -S react@^18.3.1    
+
+npm i -S react-dom@^18.3.1
+
+npm i -S react-router-dom@^6.30.3
+
+npm i -S react-i18next@^13.5.0
+
+
+npm i -S @mui/material@^5.18.0
+npm i -S @mui/icons-material@^5.18.0
+npm i -S @mui/lab@^5.0.0-alpha.143
+npm i -S @mui/utils@^5.17.1
+npm i -S @mui/x-date-pickers@^6.20.2
+npm i -S @mui/x-data-grid@^6.20.4
+npm i -S date-fns@^2.30.0
+npm i -S date-fns-tz@^2.0.0
+npm i -S @rjsf/core@^5.24.13
+npm i -S @rjsf/validator-ajv8@^5.24.13
+npm i -S @rjsf/mui@^5.24.13
+npm i -S @rjsf/utils@^5.24.13
+npm i -S @jsonforms/core@3.3
+npm i -S @jsonforms/react@3.3
+npm i -S @jsonforms/material-renderers@3.3
+npm i -S jwt-decode@^3.1.2
+npm i -S crypto-js@^4.2.0
+npm i -S randomstring@^1.3.1
+npm i -S uuidv7@^0.6.3
+npm i -S axios@^1.13.5
+
+npm i -S @tanstack/react-query@^4.43.0 --legacy-peer-deps
+
+npm i -S i18next@^23.16.8
+npm i -S i18next-http-backend@^2.7.3
+
+
+npm uninstall @mui/icons-material@^5.18.0
+npm uninstall @mui/lab@^5.0.0-alpha.143
+npm uninstall @mui/utils@^5.17.1
+npm uninstall @mui/x-data-grid@^6.20.4
+npm uninstall @mui/x-date-pickers@^6.20.2
+npm uninstall @mui/material@^5.18.0
+
+npm uninstall @mui/icons-material
+npm uninstall @mui/lab
+npm uninstall @mui/utils
+npm uninstall @mui/x-data-grid
+npm uninstall @mui/x-date-pickers
+npm uninstall @mui/material
+
+
+npm i -S @mui/material@6
+npm i -S @mui/icons-material@6
+npm i -S @mui/lab@6
+npm i -S @mui/utils@6
+npm i -S @mui/x-data-grid@6
+npm i -S @mui/x-date-pickers@6
+
+
+npm uninstall poc-react-frontend-core
+npm i -S ../poc-react-frontend-core
+
+
+
+
+

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 // import { doAuthToken, getAuthLoginUrl } from '../services/LoginService';
 // import { axiosService } from 'poc-react-frontend-core/axios';
@@ -29,10 +29,11 @@ const Redirect = () => {
       ']'
   );
 
-  const [authCode, setAuthCode] = useState(() => {
+  const [authCode, setAuthCode] = useState<null | String>(() => {
     // return code;
     return null;
   });
+  const exchangedCodeRef = useRef<null | String>(null);
   const [user, setUser] = useState<null | User>(null);
 
   const authContext = useAuthContext();
@@ -40,19 +41,35 @@ const Redirect = () => {
 
   useEffect(
     () => {
+      // if (code == null) return;
+      // if (exchangedCodeRef.current === code) return;
+      // exchangedCodeRef.current = code;
+      let cancelled = false;
       if (authCode == null && code != null) {
         const fetchToken = async () => {
-          const user = await loginService.doAuthToken(code);
-          // setUser(user);
+          try {
+            const user = await loginService.doAuthToken(code);
+            if (cancelled) return;
+            // setUser(user);
 
-          dispatch(bindAuth({ user: user }));
-          authContext.postLogin(user);
+            dispatch(bindAuth({ user: user }));
+            authContext.postLogin(user);
+            setAuthCode(code);
+          }
+          catch (e) {
+            if (!cancelled) {
+              // exchangedCodeRef.current = null;
+              setAuthCode(null);
+            }
+            throw e;
+          }
         };
         fetchToken();
       }
-    },
-    // , [authCode]
-    []
+    }
+    //// , [authCode]
+    // , []
+    , [code]
   );
 
   // if (user != null) {
